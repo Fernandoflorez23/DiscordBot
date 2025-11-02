@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>📊 Dashboard - Estadísticas del Bot</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Mensajes Totales</p>
+            <h3>{{ "{:,}".format(datos.mensajes_totales) }}</h3>
+        </div>
+        <div class="stat-card">
+            <p>Comandos Ejecutados</p>
+            <h3>{{ "{:,}".format(datos.comandos_ejecutados) }}</h3>
+        </div>
+        <div class="stat-card">
+            <p>Usuarios Activos</p>
+            <h3>{{ datos.usuarios_activos|length }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📝 Logs Recientes</h2>
+    {% if logs %}
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Acción</th>
+                <th>Usuario</th>
+                <th>Detalle</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.timestamp|formato_fecha }}</td>
+                <td>{{ log.accion }}</td>
+                <td>{{ log.usuario }}</td>
+                <td>{{ log.detalle }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('logs') }}" class="btn">Ver Todos los Logs</a>
+    {% else %}
+    <p>No hay logs disponibles</p>
+    {% endif %}
+</div>
+{% endblock %}

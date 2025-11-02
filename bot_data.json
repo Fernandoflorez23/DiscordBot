@@ -1,0 +1,45 @@
+{
+    "mensajes_totales": 7,
+    "comandos_ejecutados": 5,
+    "usuarios_activos": [
+        "221442476462833666"
+    ],
+    "logs": [
+        {
+            "timestamp": "2025-11-02 00:03:02",
+            "accion": "Bot iniciado",
+            "usuario": "PythonPro#6472",
+            "detalle": "Conectado a 0 servidores"
+        },
+        {
+            "timestamp": "2025-11-02 00:06:10",
+            "accion": "Comando ejecutado",
+            "usuario": "fernandoflorez2663",
+            "detalle": "!ayuda"
+        },
+        {
+            "timestamp": "2025-11-02 00:06:18",
+            "accion": "Comando ejecutado",
+            "usuario": "fernandoflorez2663",
+            "detalle": "!ping - 74ms"
+        },
+        {
+            "timestamp": "2025-11-02 00:06:32",
+            "accion": "Comando ejecutado",
+            "usuario": "fernandoflorez2663",
+            "detalle": "!stats"
+        },
+        {
+            "timestamp": "2025-11-02 00:08:01",
+            "accion": "Comando ejecutado",
+            "usuario": "fernandoflorez2663",
+            "detalle": "!encuesta - !ayuda"
+        },
+        {
+            "timestamp": "2025-11-02 00:08:50",
+            "accion": "Comando ejecutado",
+            "usuario": "fernandoflorez2663",
+            "detalle": "!encuesta - ¿Te gusta el bot?"
+        }
+    ]
+}

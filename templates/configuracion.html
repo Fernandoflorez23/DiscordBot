@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Configuración{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>⚙️ Configuración</h1>
+    
+    {% if mensaje %}
+    <div class="alert alert-success">{{ mensaje }}</div>
+    {% endif %}
+    
+    <form method="POST">
+        <h3>Prefijo de Comandos</h3>
+        <input type="text" name="prefix" value="{{ config.prefix }}" required>
+        
+        <h3 style="margin-top: 2rem;">Cambiar Contraseña de Admin</h3>
+        <input type="password" name="admin_password" placeholder="Nueva contraseña (dejar vacío para no cambiar)">
+        
+        <button type="submit" class="btn" style="margin-top: 1rem;">Guardar Cambios</button>
+    </form>
+</div>
+{% endblock %}

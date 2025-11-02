@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Logs{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>📝 Logs Completos</h1>
+    <button onclick="limpiarLogs()" class="btn btn-danger">Limpiar Logs</button>
+    
+    {% if logs %}
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Acción</th>
+                <th>Usuario</th>
+                <th>Detalle</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.timestamp|formato_fecha }}</td>
+                <td>{{ log.accion }}</td>
+                <td>{{ log.usuario }}</td>
+                <td>{{ log.detalle }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No hay logs disponibles</p>
+    {% endif %}
+</div>
+
+<script>
+function limpiarLogs() {
+    if (confirm('¿Estás seguro de que deseas limpiar todos los logs?')) {
+        fetch('/api/clear_logs', {
+            method: 'POST'
+        }).then(response => response.json())
+          .then(data => {
+              alert(data.mensaje);
+              location.reload();
+          });
+    }
+}
+</script>
+{% endblock %}
